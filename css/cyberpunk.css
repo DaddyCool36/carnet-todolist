@@ -2139,6 +2139,230 @@ code {
   color: var(--cp-color-accent-cyan-bright);
 }
 
+/* --- Tableau de bord : graphique d'activité (façon GitHub) ---------------- */
+
+.dashboard-activity {
+  margin-bottom: 30px;
+  min-width: 0;
+}
+
+.activity-heading {
+  margin-bottom: 14px;
+}
+
+.activity-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 20px 14px;
+  border-left: 3px solid var(--cp-color-accent-cyan-base);
+}
+
+.activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 14px;
+}
+
+.activity-summary {
+  color: var(--cp-color-text-primary);
+  font-family: var(--cp-typography-font-ui);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+
+.activity-summary strong {
+  color: var(--cp-color-accent-cyan-bright);
+  font-family: var(--cp-typography-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-shadow: 0 0 14px rgba(44, 252, 252, 0.35);
+}
+
+.activity-meta {
+  color: var(--cp-color-text-muted);
+  font-family: var(--cp-typography-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.heatmap-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cp-color-border-strong) transparent;
+}
+
+.heatmap {
+  --hm-cell: 11px;
+  --hm-gap: 3px;
+  margin: 0;
+  padding: 0;
+  width: max-content;
+  max-width: none;
+}
+
+.heatmap-months {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.heatmap-months-spacer {
+  flex: none;
+  width: 30px;
+}
+
+.heatmap-month-labels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--hm-cell);
+  column-gap: var(--hm-gap);
+  height: 12px;
+  color: var(--cp-color-text-muted);
+  font-family: var(--cp-typography-font-mono);
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.heatmap-month-labels span {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.heatmap-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.heatmap-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, var(--hm-cell));
+  row-gap: var(--hm-gap);
+  flex: none;
+  width: 25px;
+  color: var(--cp-color-text-muted);
+  font-family: var(--cp-typography-font-mono);
+  font-size: 9px;
+  line-height: var(--hm-cell);
+  text-align: left;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, var(--hm-cell));
+  grid-auto-flow: column;
+  grid-auto-columns: var(--hm-cell);
+  gap: var(--hm-gap);
+}
+
+.heatmap-cell {
+  display: block;
+  width: var(--hm-cell);
+  height: var(--hm-cell);
+  border: 1px solid var(--cp-color-border-subtle);
+  background: rgba(0, 229, 255, 0.045);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+}
+
+.heatmap-cell.is-outside {
+  border-color: transparent;
+  background: transparent;
+}
+
+.heatmap-level-0 {
+  border-color: #1a222b;
+  background: rgba(0, 229, 255, 0.045);
+}
+
+.heatmap-level-1 {
+  border-color: rgba(0, 229, 255, 0.3);
+  background: rgba(0, 229, 255, 0.22);
+}
+
+.heatmap-level-2 {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.42);
+}
+
+.heatmap-level-3 {
+  border-color: rgba(44, 252, 252, 0.75);
+  background: rgba(0, 229, 255, 0.68);
+}
+
+.heatmap-level-4 {
+  border-color: #bffcff;
+  background: #2cfcfc;
+  box-shadow: 0 0 8px rgba(44, 252, 252, 0.55);
+}
+
+.heatmap-grid .heatmap-cell:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.18);
+  border-color: #ffffff;
+}
+
+.heatmap-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cp-color-border-subtle);
+}
+
+.heatmap-note {
+  flex: 1 1 320px;
+  max-width: none;
+  color: var(--cp-color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.heatmap-legend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--cp-color-text-muted);
+  font-family: var(--cp-typography-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heatmap-legend .heatmap-cell {
+  width: 10px;
+  height: 10px;
+}
+
+.heatmap-legend > span:first-child {
+  margin-right: 4px;
+}
+
+.heatmap-legend > span:last-child {
+  margin-left: 4px;
+}
+
+@media (max-width: 1200px) and (min-width: 961px) {
+  .heatmap {
+    --hm-cell: 9px;
+    --hm-gap: 2px;
+  }
+}
+
 /* --- Ajustements responsives ---------------------------------------------- */
 
 @media (max-width: 960px) {
@@ -2188,6 +2412,28 @@ code {
 
   .stat-value {
     font-size: 1.55rem;
+  }
+
+  .activity-panel {
+    padding: 14px 14px 12px;
+  }
+
+  .activity-summary {
+    font-size: 0.98rem;
+  }
+
+  .heatmap {
+    --hm-cell: 10px;
+    --hm-gap: 3px;
+  }
+
+  .heatmap-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heatmap-note {
+    flex-basis: auto;
   }
 
   .task-row {

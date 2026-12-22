@@ -20,6 +20,7 @@
   let importBusy = false;
   let orderingBusy = false;
   let pendingExternalSync = false;
+  let heatmapPinnedToEnd = true;
   let channel = null;
   let dragState = null;
   const pendingToggles = new Set();
@@ -567,6 +568,16 @@
 
     els.main.innerHTML = html;
     document.title = title + ' — ' + Config.APP_NAME;
+    if (route.name === 'dashboard') {
+      const heatmapScroll = els.main.querySelector('.heatmap-scroll');
+      if (heatmapScroll) {
+        heatmapPinnedToEnd = true;
+        heatmapScroll.scrollLeft = heatmapScroll.scrollWidth;
+        heatmapScroll.addEventListener('scroll', function () {
+          heatmapPinnedToEnd = heatmapScroll.scrollLeft + heatmapScroll.clientWidth >= heatmapScroll.scrollWidth - 2;
+        });
+      }
+    }
     if (route.name === 'search') { updateSearchResults(); }
   }
 
@@ -1509,6 +1520,10 @@
     global.addEventListener('resize', function () {
       if (global.innerWidth > 960 && document.body.classList.contains('nav-open')) {
         closeMobileNav(false);
+      }
+      if (heatmapPinnedToEnd && els.main) {
+        const heatmapScroll = els.main.querySelector('.heatmap-scroll');
+        if (heatmapScroll) { heatmapScroll.scrollLeft = heatmapScroll.scrollWidth; }
       }
     });
   }

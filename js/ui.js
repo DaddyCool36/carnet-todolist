@@ -49,6 +49,14 @@
     timeStyle: 'short'
   });
 
+  const DAY_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
+    dateStyle: 'long'
+  });
+
+  const MONTH_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const ACTIVITY_DAYS = 365;
+  const ACTIVITY_WEEKS = 53;
+
   function h(value) {
     return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (character) {
       return ESCAPES[character];
@@ -280,6 +288,175 @@
     '</article>';
   }
 
+  function startOfLocalDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function addLocalDays(date, days) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  }
+
+  function localDayKey(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  }
+
+  /* Regroupe les tâches terminées par jour local sur les 12 derniers mois.
+     Retourne 53 semaines de 7 cases (lundi → dimanche), la dernière colonne
+     correspondant à la semaine en cours. */
+  function buildActivityHeatmap(tasks, referenceDate) {
+    const base = referenceDate instanceof Date && Number.isFinite(referenceDate.getTime()) ? referenceDate : new Date();
+    const today = startOfLocalDay(base);
+    const startDate = addLocalDays(today, -(ACTIVITY_DAYS - 1));
+    const startWeekday = (startDate.getDay() + 6) % 7;
+    const gridStart = addLocalDays(startDate, -startWeekday);
+
+    const counts = new Map();
+    (tasks || []).forEach(function (task) {
+      if (!task || task.fait !== true || typeof task.doneAt !== 'string') { return; }
+      const done = new Date(task.doneAt);
+      if (!Number.isFinite(done.getTime())) { return; }
+      const key = localDayKey(done);
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+
+    const weeks = [];
+    const monthLabels = [];
+    let total = 0;
+    let activeDays = 0;
+    let maxCount = 0;
+    let best = null;
+
+    for (let weekIndex = 0; weekIndex < ACTIVITY_WEEKS; weekIndex += 1) {
+      const week = [];
+      for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+        const date = addLocalDays(gridStart, weekIndex * 7 + dayIndex);
+        const inRange = date >= startDate && date <= today;
+        const key = localDayKey(date);
+        const count = inRange ? (counts.get(key) || 0) : 0;
+        if (inRange) {
+          total += count;
+          if (count > 0) {
+            activeDays += 1;
+            if (count > maxCount) { maxCount = count; }
+            if (!best || count > best.count) { best = { key: key, date: date, count: count }; }
+          }
+        }
+        week.push({ key: key, date: date, count: count, inRange: inRange, level: 0 });
+      }
+      weeks.push(week);
+
+      let label = '';
+      for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+        if (week[dayIndex].inRange && week[dayIndex].date.getDate() === 1) {
+          label = MONTH_SHORT[week[dayIndex].date.getMonth()];
+          break;
+        }
+      }
+      monthLabels.push(label);
+    }
+
+    if (!monthLabels[0]) {
+      for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+        if (weeks[0][dayIndex].inRange) {
+          monthLabels[0] = MONTH_SHORT[weeks[0][dayIndex].date.getMonth()];
+          break;
+        }
+      }
+    }
+
+    weeks.forEach(function (week) {
+      week.forEach(function (cell) {
+        if (!cell.inRange) { cell.level = 0; return; }
+        cell.level = cell.count === 0 ? 0 : Math.max(1, Math.ceil((cell.count / maxCount) * 4));
+      });
+    });
+
+    return {
+      weeks: weeks,
+      monthLabels: monthLabels,
+      total: total,
+      activeDays: activeDays,
+      maxCount: maxCount,
+      best: best,
+      startDate: startDate,
+      endDate: today
+    };
+  }
+
+  function renderActivityHeatmap(tasks, referenceDate) {
+    const activity = buildActivityHeatmap(tasks, referenceDate);
+    const totalLabel = countLabel(activity.total, 'tâche terminée', 'tâches terminées');
+    const activeDaysLabel = countLabel(activity.activeDays, 'jour actif', 'jours actifs');
+    const bestText = activity.best
+      ? 'Meilleur jour : ' + activity.best.count + ' ' + plural(activity.best.count, 'tâche', 'tâches') +
+        ' le ' + DAY_FORMATTER.format(activity.best.date)
+      : 'Aucune tâche terminée sur la période';
+
+    const cellsHtml = activity.weeks.map(function (week) {
+      return week.map(function (cell) {
+        if (!cell.inRange) {
+          return '<span class="heatmap-cell is-outside" aria-hidden="true"></span>';
+        }
+        const label = DAY_FORMATTER.format(cell.date) + ' : ' + countLabel(cell.count, 'tâche terminée', 'tâches terminées');
+        return '<span class="heatmap-cell heatmap-level-' + cell.level + '" data-date="' + h(cell.key) +
+          '" data-count="' + cell.count + '" title="' + h(label) + '"></span>';
+      }).join('');
+    }).join('');
+
+    const monthsHtml = activity.monthLabels.map(function (label) {
+      return '<span>' + (label ? h(label) : '') + '</span>';
+    }).join('');
+
+    const weekdaysHtml = ['lun.', '', 'mer.', '', 'ven.', '', ''].map(function (label) {
+      return '<span>' + h(label) + '</span>';
+    }).join('');
+
+    const ariaLabel = 'Graphique des tâches terminées par jour sur les 12 derniers mois : ' + totalLabel +
+      ', ' + activeDaysLabel + '. Chaque case représente une journée ; plus la couleur est intense, plus de tâches ont été terminées ce jour-là.';
+
+    return (
+      '<section class="dashboard-activity" aria-labelledby="activity-title">' +
+        '<div class="section-heading activity-heading">' +
+          '<div>' +
+            '<h2 class="section-heading-title" id="activity-title">Activité</h2>' +
+            '<p class="section-heading-desc">Une case par jour : plus vous terminez de tâches, plus la case est lumineuse.</p>' +
+          '</div>' +
+        '</div>' +
+        '<article class="activity-panel card">' +
+          '<header class="activity-head">' +
+            '<p class="activity-summary"><strong>' + activity.total + '</strong> ' +
+              h(plural(activity.total, 'tâche terminée', 'tâches terminées')) + ' au cours des 12 derniers mois</p>' +
+            '<p class="activity-meta">' + h(activeDaysLabel) + ' · ' + h(bestText) + '</p>' +
+          '</header>' +
+          '<div class="heatmap-scroll" role="region" aria-label="Graphique d’activité sur les 12 derniers mois">' +
+            '<figure class="heatmap" role="img" aria-label="' + h(ariaLabel) + '">' +
+              '<div class="heatmap-months" aria-hidden="true">' +
+                '<span class="heatmap-months-spacer"></span>' +
+                '<div class="heatmap-month-labels">' + monthsHtml + '</div>' +
+              '</div>' +
+              '<div class="heatmap-body">' +
+                '<div class="heatmap-weekdays" aria-hidden="true">' + weekdaysHtml + '</div>' +
+                '<div class="heatmap-grid" aria-hidden="true">' + cellsHtml + '</div>' +
+              '</div>' +
+            '</figure>' +
+          '</div>' +
+          '<footer class="heatmap-foot">' +
+            '<p class="heatmap-note">Chaque case correspond à un jour ; les tâches comptées sont celles actuellement marquées comme terminées, à leur date de réalisation.</p>' +
+            '<div class="heatmap-legend" aria-hidden="true">' +
+              '<span>Moins</span>' +
+              '<span class="heatmap-cell heatmap-level-0"></span>' +
+              '<span class="heatmap-cell heatmap-level-1"></span>' +
+              '<span class="heatmap-cell heatmap-level-2"></span>' +
+              '<span class="heatmap-cell heatmap-level-3"></span>' +
+              '<span class="heatmap-cell heatmap-level-4"></span>' +
+              '<span>Plus</span>' +
+            '</div>' +
+          '</footer>' +
+        '</article>' +
+      '</section>'
+    );
+  }
+
   function renderDashboard() {
     const stats = State.getStats();
     const lists = State.getLists();
@@ -357,7 +534,9 @@
         '<div class="list-grid">' + cards + '</div>';
     }
 
-    return head + statsHtml + '<section class="dashboard-lists" aria-label="Mes listes">' + listsHtml + '</section>';
+    const activityHtml = renderActivityHeatmap(State.getAllTasksOrdered());
+
+    return head + statsHtml + activityHtml + '<section class="dashboard-lists" aria-label="Mes listes">' + listsHtml + '</section>';
   }
 
   function renderListTaskSection(listId, section, tasks, colors, emptyText) {
@@ -827,6 +1006,8 @@
     renderShell: renderShell,
     renderSidebarLists: renderSidebarLists,
     renderDashboard: renderDashboard,
+    buildActivityHeatmap: buildActivityHeatmap,
+    renderActivityHeatmap: renderActivityHeatmap,
     renderListView: renderListView,
     renderTasksView: renderTasksView,
     renderTagsView: renderTagsView,

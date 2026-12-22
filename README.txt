@@ -66,6 +66,15 @@ Tableau de bord
   Statistiques globales (listes, tâches à faire, tâches terminées,
   progression), cartes des listes avec leur avancement, ajout rapide,
   renommage, suppression et réorganisation des listes.
+  Un graphique d'activité « façon GitHub » occupe un emplacement dédié :
+  une case par jour sur les 12 derniers mois (53 semaines), colorée selon
+  le nombre de tâches terminées ce jour-là (d'après leur date de
+  réalisation). Le résumé indique le total de tâches terminées, le nombre
+  de jours actifs et le meilleur jour ; la légende va de « Moins » à
+  « Plus ». Sur fenêtre étroite, le graphique défile horizontalement et
+  s'ouvre sur les semaines les plus récentes. Seules les tâches encore
+  marquées comme terminées sont comptées ; décocher une tâche retire sa
+  contribution.
 
 Vue d'une liste
   Deux sections : « À faire » et « Terminées ». Ajout rapide, modification,
@@ -244,6 +253,7 @@ Effacer toutes les données
   (mode sans interface, WebDriver BiDi) : création, édition, dates de
   réalisation, réorganisation clavier et glisser-déposer, recherche et
   filtres, tags, export, import valide et invalide, effacement, persistance
-  après redémarrage, synchronisation entre onglets, affichage mobile,
+  après redémarrage, synchronisation entre onglets, graphique d'activité
+  (calcul, mise à jour au cochage/décochage, mobile), affichage mobile,
   captures du thème Cyberpunk Froum (bureau, dialogues, mobile). La recette
   finale reste à rejouer sur Firefox 140.7 ESR.

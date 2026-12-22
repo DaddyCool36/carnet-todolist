@@ -56,7 +56,7 @@ todo-locale/
 
 ## 4. Écrans
 
-1. **Tableau de bord** : statistiques globales, cartes de listes réordonnables, progression, ajout rapide, création de liste.
+1. **Tableau de bord** : statistiques globales, graphique d'activité « façon GitHub » (53 semaines × 7 jours, une case par jour sur les 12 derniers mois, intensité relative au nombre de tâches terminées ce jour d'après `doneAt`, défilement horizontal sur mobile positionné sur les semaines récentes), cartes de listes réordonnables, progression, ajout rapide, création de liste.
 2. **Vue d'une liste** : sections « À faire » et « Terminées », ajout rapide, édition, suppression, glisser-déposer des tâches, dates de réalisation visibles.
 3. **Toutes les tâches** : toutes les listes groupées, avec état, tags et date de réalisation.
 4. **Tags** : création, renommage, couleur, suppression, compteurs, accès aux tâches filtrées.
