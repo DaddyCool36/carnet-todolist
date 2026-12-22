@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Carnet — listes de tâches locales, sans compte, sans serveur et sans réseau.">
+  <title>Carnet — Mes tâches</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d6b57'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <div id="app" class="app">
+    <div class="boot" role="status">
+      <span class="boot-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>
+      </span>
+      <span>Ouverture de Carnet…</span>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>JavaScript est nécessaire</h1>
+      <p>Carnet fonctionne entièrement dans votre navigateur. Activez JavaScript dans Firefox pour utiliser l’application.</p>
+    </div>
+  </noscript>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+
+  <!-- Dialogue : liste -->
+  <dialog id="dialog-list" class="dialog" aria-labelledby="dialog-list-title">
+    <form id="form-list" class="dialog-form" novalidate>
+      <header class="dialog-head">
+        <div>
+          <p class="eyebrow" id="dialog-list-eyebrow">Liste</p>
+          <h2 id="dialog-list-title">Nouvelle liste</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <label class="field" for="list-name">
+          <span class="field-label">Nom de la liste</span>
+          <input id="list-name" name="name" type="text" maxlength="60" autocomplete="off" placeholder="Ex. Courses, Projet, Maison…" required>
+        </label>
+        <p class="form-error" id="list-error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Annuler</button>
+        <button type="submit" class="btn btn-primary" id="list-submit">Créer la liste</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Dialogue : tag -->
+  <dialog id="dialog-tag" class="dialog" aria-labelledby="dialog-tag-title">
+    <form id="form-tag" class="dialog-form" novalidate>
+      <header class="dialog-head">
+        <div>
+          <p class="eyebrow" id="dialog-tag-eyebrow">Tag</p>
+          <h2 id="dialog-tag-title">Nouveau tag</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <label class="field" for="tag-name">
+          <span class="field-label">Nom du tag</span>
+          <input id="tag-name" name="name" type="text" maxlength="24" autocomplete="off" placeholder="Ex. Urgent, Maison, Idée…" required>
+        </label>
+        <fieldset class="field">
+          <legend class="field-label">Couleur</legend>
+          <div id="tag-colors" class="color-grid" role="radiogroup" aria-label="Couleur du tag"></div>
+        </fieldset>
+        <p class="form-error" id="tag-error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Annuler</button>
+        <button type="submit" class="btn btn-primary" id="tag-submit">Créer le tag</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Dialogue : tâche -->
+  <dialog id="dialog-task" class="dialog dialog-wide" aria-labelledby="dialog-task-title">
+    <form id="form-task" class="dialog-form" novalidate>
+      <header class="dialog-head">
+        <div>
+          <p class="eyebrow" id="dialog-task-eyebrow">Tâche</p>
+          <h2 id="dialog-task-title">Nouvelle tâche</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body dialog-body-scroll">
+        <label class="field" for="task-title">
+          <span class="field-label">Titre <span class="field-required" aria-hidden="true">*</span></span>
+          <input id="task-title" name="title" type="text" maxlength="160" autocomplete="off" placeholder="Que faut-il faire ?" required>
+        </label>
+        <label class="field" for="task-description">
+          <span class="field-label">Description <span class="field-optional">facultative</span></span>
+          <textarea id="task-description" name="description" rows="5" maxlength="5000" placeholder="Détails, notes, étapes…"></textarea>
+        </label>
+        <div class="field-grid">
+          <label class="field" for="task-list">
+            <span class="field-label">Liste</span>
+            <select id="task-list" name="listId"></select>
+          </label>
+          <label class="check-field check-field-done" for="task-done">
+            <input id="task-done" name="fait" type="checkbox">
+            <span class="check-field-text">
+              <span class="check-field-title">Tâche terminée</span>
+              <span class="check-field-help">La date de réalisation est enregistrée automatiquement.</span>
+            </span>
+          </label>
+        </div>
+        <fieldset class="field field-tags">
+          <legend class="field-label">Tags</legend>
+          <div id="task-tags" class="tag-check-list"></div>
+          <div class="inline-create">
+            <label class="sr-only" for="task-new-tag">Créer un nouveau tag</label>
+            <input id="task-new-tag" type="text" maxlength="24" autocomplete="off" placeholder="Créer un tag et l’ajouter…">
+            <button type="button" class="btn btn-secondary btn-small" id="task-new-tag-btn">Créer</button>
+          </div>
+          <p class="form-error form-error-small" id="task-new-tag-error" role="alert" hidden></p>
+        </fieldset>
+        <p class="form-error" id="task-error" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-actions dialog-actions-split">
+        <button type="button" class="btn btn-danger-ghost" id="task-delete" hidden>Supprimer la tâche</button>
+        <div class="dialog-actions-right">
+          <button type="button" class="btn btn-ghost" data-close-dialog>Annuler</button>
+          <button type="submit" class="btn btn-primary" id="task-submit">Ajouter la tâche</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Dialogue : confirmation / message -->
+  <dialog id="dialog-confirm" class="dialog dialog-small" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-form">
+      <header class="dialog-head confirm-head">
+        <span class="confirm-icon" id="confirm-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.9 2.6 17.3A1.8 1.8 0 0 0 4.2 20h15.6a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <h2 id="confirm-title">Confirmer</h2>
+      </header>
+      <div class="dialog-body">
+        <div id="confirm-message" class="confirm-message"></div>
+      </div>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel">Annuler</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok">Confirmer</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+  "application": "todo-locale",
+  "version": 1,
+  "exportedAt": "2026-12-18T15:08:17.069Z",
+  "lists": [
+    {
+      "id": "1f9ba96b-3e58-4f8e-b09c-177fe508685d",
+      "name": "SHED",
+      "position": 0
+    },
+    {
+      "id": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "name": "POIC",
+      "position": 1
+    },
+    {
+      "id": "b595cba7-38dd-4641-82d5-8251967d847e",
+      "name": "Base",
+      "position": 2
+    },
+    {
+      "id": "987eee3f-087e-45a6-9bae-b087cbd4fae7",
+      "name": "Scalian",
+      "position": 3
+    }
+  ],
+  "tasks": [
+    {
+      "id": "cdea6746-29ea-4a9b-8774-773297e5f73a",
+      "listId": "1f9ba96b-3e58-4f8e-b09c-177fe508685d",
+      "title": "Mettre à jour CCGUI",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 0
+    },
+    {
+      "id": "230021f9-71c9-4558-965d-b5d605525cfa",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "Sensibilisation à la cybersécurité : le recommencer",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 0
+    },
+    {
+      "id": "748573d8-9e2f-4d21-9bfa-77766b36a7de",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "envoyer le certificat au secrétariat",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 1
+    },
+    {
+      "id": "368cba19-03a2-4a6c-ae3e-5a4a0e4cde03",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "Prévoir TIOR avant fin mars 2027",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 2
+    },
+    {
+      "id": "dcf7a8bf-da6d-43d1-93ff-d4c7b555065e",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "prévenir secrétariat de l'inscription au TIOR",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 3
+    },
+    {
+      "id": "630c96c5-61b6-4196-b126-71902c1ab8c1",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "ISTC PA pour MDB",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 4
+    },
+    {
+      "id": "430f9e24-335e-48a5-9ed9-092400c7f89b",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "prévenir secrétariat de l'inscription au ISTC PA MDB",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 5
+    },
+    {
+      "id": "51a80a10-ba76-464b-9fee-86a330ce4dc0",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "ISTC Glock pour MDB",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 6
+    },
+    {
+      "id": "4044d5d1-58ec-4433-83af-e79e0c9b69c6",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "prévenir secrétariat de l'inscription au ISTC Glock MDB",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 7
+    },
+    {
+      "id": "c850d421-3b72-4967-ae1e-4dda56715a0a",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "Tir Glock",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 8
+    },
+    {
+      "id": "44f5b518-9d69-4103-a7ec-dee3505b7645",
+      "listId": "2643e771-dc01-4853-8bfe-c2c5aff900f9",
+      "title": "prévenir secrétariat de l'inscription au tir Glock",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 9
+    },
+    {
+      "id": "6f03a461-ca4c-46e1-88bf-759c1a0df807",
+      "listId": "b595cba7-38dd-4641-82d5-8251967d847e",
+      "title": "Rendre les livres à la médiathèque",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 0
+    },
+    {
+      "id": "a9b4f2ab-3dd0-4071-b707-2e444a028536",
+      "listId": "b595cba7-38dd-4641-82d5-8251967d847e",
+      "title": "Prendre RDV VMP",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 1
+    },
+    {
+      "id": "5287031c-b8af-42db-be27-469d2214a200",
+      "listId": "b595cba7-38dd-4641-82d5-8251967d847e",
+      "title": "Prendre RDV retouche pantalon zipette",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 2
+    },
+    {
+      "id": "0df169a2-1511-48a6-9b39-f7968da2d00b",
+      "listId": "b595cba7-38dd-4641-82d5-8251967d847e",
+      "title": "Renvoyer pantalon usé",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 3
+    },
+    {
+      "id": "b81a02e9-3777-49d7-8ee1-e9901cb7e5fe",
+      "listId": "987eee3f-087e-45a6-9bae-b087cbd4fae7",
+      "title": "Vérifier que VSCode est installé pour Guillaume",
+      "description": "",
+      "fait": false,
+      "doneAt": null,
+      "tagIds": [],
+      "position": 0
+    }
+  ],
+  "tags": []
+}
