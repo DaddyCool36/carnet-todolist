@@ -1,6 +1,6 @@
 # Journal de progression — Carnet (todo-locale)
 
-Dernière mise à jour : 2026-12-18 15:59 CET
+Dernière mise à jour : 2026-12-18 16:25 CET
 
 ## État général
 
@@ -9,6 +9,7 @@ Dernière mise à jour : 2026-12-18 15:59 CET
 - [x] Interface complète
 - [x] Dates de réalisation et glisser-déposer
 - [x] Export / import / effacement
+- [x] Thème « Cyberpunk Froum » appliqué (polices locales, aucun réseau)
 - [x] README
 - [x] Tests Firefox `file://` et captures
 - [ ] Recette finale sur Firefox 140.7 ESR
@@ -66,6 +67,19 @@ Total : **155/155** vérifications réussies.
 - Rédaction de `README.txt` (ouverture, écrans, dates, tags, réorganisation souris/clavier, sauvegardes, stockage, dépannage).
 - Mise à jour de `PLAN.md` : arborescence avec `js/config.js` et `js/ui.js`, architecture, comportement réel du stockage `file://`.
 - Mise à jour du présent journal.
+
+### 2026-12-18 16:25 — Thème « Cyberpunk Froum »
+
+- Analyse du thème fourni dans `Cyberpunk-Froum/Theme Web` : tokens (`tokens.css`), polices Orbitron / Rajdhani / Share Tech Mono, composants, effets (chanfreins, scanlines, grille, halos) et démos.
+- Polices copiées localement dans `assets/fonts/` avec leurs licences `OFL-*.txt` (Orbitron Regular/Medium/Bold/Black, Rajdhani Regular/Medium/SemiBold/Bold, Share Tech Mono Regular) : aucune ressource externe, aucune requête réseau.
+- Tokens du thème copiés dans `css/cp-tokens.css` (générés depuis `design/tokens.json` du thème, non modifiés).
+- Création d'une couche de thème dédiée `css/cyberpunk.css`, chargée après `css/style.css` : `@font-face` locaux, alias des variables de Carnet vers les tokens Cyberpunk Froum, puis restylage de tous les composants (barre latérale, en-têtes, cartes, boutons chanfreinés à bordure interne, statistiques, listes, tâches, tags, filtres, champs, paramètres, dialogues, confirmations, notifications, états vides, mobile).
+- `index.html` : `color-scheme` sombre, favicon assorti, chargement de `cp-tokens.css` et `cyberpunk.css`. Aucun changement dans `js/app.js`, `js/ui.js`, `js/state.js`, `js/store.js`, `js/backup.js`, `js/config.js` : structure HTML, classes, identifiants, accessibilité et logique inchangés.
+- Thème sombre par défaut (cohérent avec le thème fourni), scanlines discrètes en surimpression non bloquante, `prefers-reduced-motion` respecté, styles d'impression neutralisés.
+- `node --check` passe sur les six fichiers JavaScript ; aucune URL externe dans le CSS ou le HTML (hors espaces de noms SVG inline).
+- Suite fonctionnelle complète relancée après thème sur Firefox 162.0 headless en `file://` : **155/155** vérifications réussies (`test_flow.py` 21/21, `test_export.py` 10/10, `test_ordering.py` 19/19, `test_search.py` 40/40, `test_import.py` 49/49, `test_final.py` 16/16), y compris absence de débordement horizontal sur les 5 écrans mobiles.
+- Captures mises à jour dans `/tmp/opencode/carnet-test/shots/` : tableau de bord vide et rempli, vue liste, tags, dialogue de tag, recherche et filtres, toutes les tâches, dialogue de tâche, paramètres, confirmation d'import, mobile (tableau de bord, liste, recherche). Contrôle visuel effectué sur ces captures.
+- Documentation mise à jour : arborescence, contraintes et critères de recette dans `PLAN.md` ; contenu du dossier, thème et remarques de version dans `README.txt`.
 
 ## Points de vigilance
 

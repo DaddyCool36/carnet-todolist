@@ -22,13 +22,17 @@ Nom de l'application : **Carnet**. Dossier livré : `todo-locale/`.
   - alternative clavier : `Alt` + flèches sur la poignée de déplacement.
 - Suppression d'une liste : supprime ses tâches après confirmation. Suppression d'un tag : le retire des tâches sans les supprimer.
 - Aucune donnée utilisateur injectée comme HTML. Aucune ressource externe.
+- **Thème** : thème sombre « Cyberpunk Froum » appliqué à toute l'application (palette cyan/rouge/jaune sur fond `#05070C`, typographies Orbitron / Rajdhani / Share Tech Mono, chanfreins, grille et scanlines). Les polices et leurs licences OFL sont hébergées localement dans `assets/fonts/` ; les tokens du thème sont dans `css/cp-tokens.css` et la couche d'adaptation dans `css/cyberpunk.css`, chargée après `css/style.css`. Aucune requête réseau.
 
 ## 2. Arborescence
 
 ```text
 todo-locale/
 ├── index.html
-├── css/style.css
+├── assets/fonts/     # Orbitron, Rajdhani, Share Tech Mono + licences OFL (locales)
+├── css/style.css     # structure, composants et responsive (base fonctionnelle)
+├── css/cp-tokens.css # tokens du thème Cyberpunk Froum
+├── css/cyberpunk.css # thème Cyberpunk Froum : polices locales et surcharges
 ├── js/config.js      # constantes et palettes partagées
 ├── js/store.js       # IndexedDB
 ├── js/state.js       # état en mémoire, règles métier, transactions
@@ -48,6 +52,7 @@ todo-locale/
 - `config.js` : nom de l'application, noms de base et de sauvegarde, limites de saisie, palettes de couleurs.
 - `ui.js` : fonctions pures de rendu HTML (coque, écrans, lignes de tâches, filtres) ; toute donnée utilisateur passe par `h()` qui échappe `& < > " '`. Aucune donnée n'est injectée comme HTML.
 - `app.js` : routage par fragments (`#/tableau`, `#/liste/:id`, `#/taches`, `#/tags`, `#/recherche`, `#/parametres`), dialogues natifs `<dialog>`, événements délégués, glisser-déposer HTML5, alternative clavier `Alt` + flèches, notifications, synchronisation entre onglets (`BroadcastChannel` + contrôle au retour de focus).
+- `cp-tokens.css` + `cyberpunk.css` : surcouche de thème purement visuelle (aucune modification de la logique dans `app.js` ni des noms de classes testés). Les variables de Carnet sont aliasées vers les tokens Cyberpunk Froum, les composants existants sont restylés (barre latérale, cartes, boutons chanfreinés, champs, dialogues, notifications, états vides, mobile) et les polices sont déclarées en `@font-face` depuis `assets/fonts/`. Le thème est sombre par défaut (`color-scheme: dark`) et respecte `prefers-reduced-motion`.
 
 ## 4. Écrans
 
@@ -96,4 +101,5 @@ Critères de recette :
 - le glisser-déposer réordonne listes et tâches, avec alternative clavier ;
 - l'export produit `todo-sauvegarde.json` et l'import remplace exactement les données ;
 - un import invalide ne modifie pas la base ;
-- l'interface reste utilisable au clavier et lisible à 1280 px comme en fenêtre réduite.
+- l'interface reste utilisable au clavier et lisible à 1280 px comme en fenêtre réduite ;
+- le thème Cyberpunk Froum (polices Orbitron / Rajdhani / Share Tech Mono, palette sombre, accents cyan) s'applique à tous les écrans et dialogues avec les seuls fichiers du dossier, sans requête réseau.

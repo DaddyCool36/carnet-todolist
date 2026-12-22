@@ -1,0 +1,171 @@
+/* Cyberpunk-Froum - design tokens
+ * genere depuis design/tokens.json (v0.1.0) le 2026-12-09
+ * ne pas editer a la main : modifier tokens.json puis relancer tools/build_tokens.py
+ */
+
+:root {
+  /* Couleurs */
+  --cp-color-bg-0: #05070C;
+  --cp-color-bg-1: #0A0B12;
+  --cp-color-bg-2: #10121A;
+  --cp-color-bg-panel: #14161F;
+  --cp-color-bg-raised: #1A1D27;
+  --cp-color-bg-overlay: rgba(5, 7, 12, 0.88);
+  --cp-color-bg-red-tint: rgba(60, 10, 16, 0.38);
+  --cp-color-accent-cyan-base: #00E5FF;
+  --cp-color-accent-cyan-bright: #2CFCFC;
+  --cp-color-accent-cyan-soft: #5AF7FF;
+  --cp-color-accent-cyan-deep: #00A8B8;
+  --cp-color-accent-cyan-dim: rgba(0, 229, 255, 0.12);
+  --cp-color-accent-red-base: #FF3B47;
+  --cp-color-accent-red-bright: #FF6B72;
+  --cp-color-accent-red-deep: #B3122A;
+  --cp-color-accent-red-dim: rgba(255, 59, 71, 0.14);
+  --cp-color-accent-yellow-base: #FCEC00;
+  --cp-color-accent-yellow-bright: #FFF45C;
+  --cp-color-accent-yellow-deep: #C9A800;
+  --cp-color-accent-yellow-dim: rgba(252, 236, 0, 0.12);
+  --cp-color-accent-green-base: #18E880;
+  --cp-color-accent-green-bright: #5CFFAE;
+  --cp-color-accent-green-deep: #0E9C58;
+  --cp-color-accent-green-dim: rgba(24, 232, 128, 0.12);
+  --cp-color-accent-orange-base: #FFB020;
+  --cp-color-accent-orange-bright: #FFC85C;
+  --cp-color-accent-orange-deep: #B87400;
+  --cp-color-accent-orange-dim: rgba(255, 176, 32, 0.12);
+  --cp-color-accent-blue-base: #2070D8;
+  --cp-color-accent-blue-bright: #58A0FF;
+  --cp-color-accent-blue-deep: #134A96;
+  --cp-color-accent-blue-dim: rgba(32, 112, 216, 0.12);
+  --cp-color-accent-magenta-base: #B03078;
+  --cp-color-accent-magenta-bright: #E060A8;
+  --cp-color-accent-magenta-deep: #7A1C52;
+  --cp-color-accent-magenta-dim: rgba(176, 48, 120, 0.12);
+  --cp-color-text-primary: #E8F4F5;
+  --cp-color-text-secondary: #B9C7CB;
+  --cp-color-text-muted: #8FA3A8;
+  --cp-color-text-disabled: #56666B;
+  --cp-color-text-inverse: #05070C;
+  --cp-color-text-link: #2CFCFC;
+  --cp-color-text-link-visited: #3FB6C4;
+  --cp-color-border-subtle: #1A222B;
+  --cp-color-border-base: #2A3540;
+  --cp-color-border-strong: #3C4A57;
+  --cp-color-border-accent: #00E5FF;
+  --cp-color-state-success: #18E880;
+  --cp-color-state-warning: #FFB020;
+  --cp-color-state-danger: #FF3B47;
+  --cp-color-state-info: #00E5FF;
+  --cp-color-state-focus: #2CFCFC;
+
+  /* Typographie */
+  --cp-typography-font-ui: 'Rajdhani', 'Segoe UI', sans-serif;
+  --cp-typography-font-display: 'Orbitron', 'Rajdhani', sans-serif;
+  --cp-typography-font-mono: 'Share Tech Mono', 'Consolas', monospace;
+  --cp-typography-size-2xs: 10px;
+  --cp-typography-size-xs: 11px;
+  --cp-typography-size-sm: 12px;
+  --cp-typography-size-md: 14px;
+  --cp-typography-size-lg: 16px;
+  --cp-typography-size-xl: 18px;
+  --cp-typography-size-2xl: 22px;
+  --cp-typography-size-3xl: 28px;
+  --cp-typography-size-4xl: 36px;
+  --cp-typography-size-5xl: 48px;
+  --cp-typography-size-6xl: 64px;
+  --cp-typography-weight-regular: 400;
+  --cp-typography-weight-medium: 500;
+  --cp-typography-weight-semibold: 600;
+  --cp-typography-weight-bold: 700;
+  --cp-typography-weight-black: 900;
+  --cp-typography-line-height-tight: 1.1;
+  --cp-typography-line-height-snug: 1.25;
+  --cp-typography-line-height-normal: 1.5;
+  --cp-typography-line-height-loose: 1.7;
+  --cp-typography-letter-spacing-tight: -0.01em;
+  --cp-typography-letter-spacing-normal: 0;
+  --cp-typography-letter-spacing-wide: 0.04em;
+  --cp-typography-letter-spacing-label: 0.12em;
+  --cp-typography-letter-spacing-micro: 0.18em;
+
+  /* Espacements */
+  --cp-space-0: 0;
+  --cp-space-1: 4px;
+  --cp-space-2: 8px;
+  --cp-space-3: 12px;
+  --cp-space-4: 16px;
+  --cp-space-5: 20px;
+  --cp-space-6: 24px;
+  --cp-space-8: 32px;
+  --cp-space-10: 40px;
+  --cp-space-12: 48px;
+  --cp-space-16: 64px;
+  --cp-space-20: 80px;
+  --cp-space-24: 96px;
+
+  /* Geometrie */
+  --cp-geometry-chamfer-xs: 4px;
+  --cp-geometry-chamfer-sm: 6px;
+  --cp-geometry-chamfer-md: 10px;
+  --cp-geometry-chamfer-lg: 14px;
+  --cp-geometry-chamfer-xl: 20px;
+  --cp-geometry-border-hairline: 1px;
+  --cp-geometry-border-strong: 2px;
+  --cp-geometry-border-accent: 3px;
+  --cp-geometry-bracket-size: 8px;
+  --cp-geometry-bracket-thickness: 1px;
+  --cp-geometry-keycap-size: 22px;
+  --cp-geometry-scrollbar-width: 4px;
+
+  /* Rayons */
+  --cp-radius-none: 0;
+  --cp-radius-sm: 2px;
+  --cp-radius-md: 4px;
+  --cp-radius-pill: 999px;
+
+  /* Ombres */
+  --cp-shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --cp-shadow-glow-cyan: 0 0 12px rgba(0, 229, 255, 0.35);
+  --cp-shadow-glow-red: 0 0 12px rgba(255, 59, 71, 0.35);
+  --cp-shadow-glow-yellow: 0 0 12px rgba(252, 236, 0, 0.30);
+  --cp-shadow-inset-line: inset 0 0 0 1px rgba(0, 229, 255, 0.10);
+
+  /* Effets */
+  --cp-effect-scanlines: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 3px);
+  --cp-effect-grid: linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
+  --cp-effect-grid-size: 32px 32px;
+  --cp-effect-panel-gradient: linear-gradient(180deg, rgba(20, 22, 31, 0.96), rgba(8, 9, 14, 0.96));
+  --cp-effect-accent-sweep: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.45), transparent);
+  --cp-effect-red-sweep: linear-gradient(90deg, transparent, rgba(255, 59, 71, 0.45), transparent);
+
+  /* Mouvements */
+  --cp-motion-duration-fast: 120ms;
+  --cp-motion-duration-base: 180ms;
+  --cp-motion-duration-slow: 320ms;
+  --cp-motion-duration-sweep: 1200ms;
+  --cp-motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cp-motion-easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --cp-motion-easing-linear: linear;
+
+  /* Mise en page */
+  --cp-layout-breakpoint-sm: 640px;
+  --cp-layout-breakpoint-md: 768px;
+  --cp-layout-breakpoint-lg: 1024px;
+  --cp-layout-breakpoint-xl: 1280px;
+  --cp-layout-breakpoint-2xl: 1536px;
+  --cp-layout-container-max: 1440px;
+  --cp-layout-container-gutter: 24px;
+  --cp-layout-control-height-sm: 28px;
+  --cp-layout-control-height-md: 36px;
+  --cp-layout-control-height-lg: 44px;
+
+  /* Empilement */
+  --cp-z-base: 0;
+  --cp-z-raised: 10;
+  --cp-z-dropdown: 100;
+  --cp-z-sticky: 200;
+  --cp-z-overlay: 300;
+  --cp-z-modal: 310;
+  --cp-z-toast: 400;
+
+}

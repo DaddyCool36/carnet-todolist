@@ -24,7 +24,11 @@ ni compte, ni connexion Internet, et n'envoie aucune donnée à l'extérieur.
 ---------------------
 
   index.html            page d'entrée de l'application
-  css/style.css         apparence (clair, sombre, mobile)
+  assets/fonts/         polices locales Orbitron, Rajdhani, Share Tech Mono
+                        et leurs licences OFL (OFL-*.txt)
+  css/style.css         structure, composants et responsive
+  css/cp-tokens.css     tokens du thème Cyberpunk Froum
+  css/cyberpunk.css     thème Cyberpunk Froum (polices locales, surcharges)
   js/config.js          constantes et palettes de couleurs
   js/store.js           stockage IndexedDB
   js/state.js           règles métier et état en mémoire
@@ -205,8 +209,12 @@ Effacer toutes les données
   dédiée aux lecteurs d'écran.
 - L'affichage s'adapte aux fenêtres étroites : menu coulissant sur mobile,
   grilles sur une colonne, aucune largeur excessive.
-- Le thème clair ou sombre suit le réglage de Firefox
-  (préférence de couleur du système).
+- L'application utilise le thème sombre « Cyberpunk Froum » (fond noir
+  bleuté, accents cyan, rouge et jaune, polices Orbitron, Rajdhani et
+  Share Tech Mono). Les polices sont stockées dans assets/fonts/ : aucune
+  connexion Internet n'est nécessaire. Le thème reste lisible avec les
+  réglages Firefox clair comme sombre, et les animations sont réduites si
+  « Réduire les animations » est activé dans Firefox.
 - Aucune donnée saisie n'est interprétée comme du HTML : les caractères
   spéciaux sont affichés littéralement.
 
@@ -229,10 +237,13 @@ Effacer toutes les données
 11. REMARQUES DE VERSION
 ------------------------
 
-- Version 1 de Carnet.
+- Version 1 de Carnet, habillée du thème « Cyberpunk Froum » (polices
+  Orbitron, Rajdhani et Share Tech Mono sous licence SIL Open Font License,
+  voir assets/fonts/OFL-*.txt).
 - Tests fonctionnels automatisés réalisés en file:// avec Firefox 162.0
   (mode sans interface, WebDriver BiDi) : création, édition, dates de
   réalisation, réorganisation clavier et glisser-déposer, recherche et
   filtres, tags, export, import valide et invalide, effacement, persistance
-  après redémarrage, synchronisation entre onglets, affichage mobile, thème
-  sombre. La recette finale reste à rejouer sur Firefox 140.7 ESR.
+  après redémarrage, synchronisation entre onglets, affichage mobile,
+  captures du thème Cyberpunk Froum (bureau, dialogues, mobile). La recette
+  finale reste à rejouer sur Firefox 140.7 ESR.
